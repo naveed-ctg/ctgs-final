@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Preview Worker: served on the workers.dev subdomain only.
+  // No custom domain is attached here; add it only after the domain is pointed at Cloudflare.
+  "name": "ctgs-final",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths fall back to the app shell, so client-side routes still load.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CTrustGlobal Canada (CTGS)",
+  "description": "Official institutional website for CTrustGlobal: International Strategy, Investment & Development, Global Mobility, Economic Development, and Global Partnerships.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
