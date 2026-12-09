@@ -19,7 +19,9 @@ import {
   Briefcase,
   Newspaper,
   Play,
-  Users
+  Users,
+  ChevronLeft,
+  Instagram
 } from 'lucide-react';
 import { COMPANY_INFO, CEO_BOOKS } from '../../data/companyData';
 import {
@@ -41,6 +43,9 @@ export const CeoPage: React.FC<CeoPageProps> = ({
 }) => {
   const [selectedLanguage, setSelectedLanguage] = useState<'all' | 'English' | 'Arabic'>('all');
   const [copiedLink, setCopiedLink] = useState(false);
+  const [pressSlide, setPressSlide] = useState(0);
+  const PRESS_PER_SLIDE = 3;
+  const pressSlides = Math.ceil(CEO_PRESS_CLIPPINGS.length / PRESS_PER_SLIDE);
 
   const filteredBooks = CEO_BOOKS.filter(book => {
     if (selectedLanguage === 'all') return true;
@@ -619,13 +624,59 @@ export const CeoPage: React.FC<CeoPageProps> = ({
 
           <div className="space-y-4">
             <h3 className="font-serif text-xl text-[#071B35]">Press Clippings</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-              {CEO_PRESS_CLIPPINGS.map((c, i) => (
-                <a key={i} href={c.url} target="_blank" rel="noopener noreferrer" className="group block rounded-md overflow-hidden border border-[#182334]/10 bg-[#F7F5EF] hover:shadow-lg transition-shadow">
-                  <img src={c.image} alt={`Press feature ${i + 1}`} className="w-full h-48 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" />
-                  <span className="block px-3 py-2 text-[11px] font-semibold text-[#071B35]">Open article</span>
-                </a>
-              ))}
+            <div className="relative">
+              <div className="overflow-hidden rounded-xl">
+                <div
+                  className="flex transition-transform duration-500 ease-out"
+                  style={{ transform: `translateX(-${pressSlide * 100}%)` }}
+                >
+                  {Array.from({ length: pressSlides }).map((_, slideIdx) => (
+                    <div key={slideIdx} className="w-full shrink-0 grid grid-cols-1 md:grid-cols-3 gap-4 px-1">
+                      {CEO_PRESS_CLIPPINGS.slice(slideIdx * PRESS_PER_SLIDE, slideIdx * PRESS_PER_SLIDE + PRESS_PER_SLIDE).map((c, i) => {
+                        const n = slideIdx * PRESS_PER_SLIDE + i + 1;
+                        return (
+                          <a key={n} href={c.url} target="_blank" rel="noopener noreferrer" className="group block rounded-md overflow-hidden border border-[#182334]/10 bg-[#F7F5EF] hover:shadow-lg transition-shadow">
+                            <img src={c.image} alt={`Press feature ${n}`} className="w-full h-96 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" />
+                            <span className="block px-3 py-2 text-[11px] font-semibold text-[#071B35]">Open article {n} of {CEO_PRESS_CLIPPINGS.length}</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-5">
+                <button
+                  onClick={() => setPressSlide((v) => Math.max(0, v - 1))}
+                  disabled={pressSlide === 0}
+                  className="px-4 py-2 rounded-md border border-[#182334]/20 text-xs font-semibold text-[#071B35] flex items-center space-x-1 disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#C9A15A] transition-colors cursor-pointer"
+                  aria-label="Previous press clippings"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Previous</span>
+                </button>
+                <div className="flex items-center gap-2" role="tablist" aria-label="Press clipping slides">
+                  {Array.from({ length: pressSlides }).map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setPressSlide(i)}
+                      aria-label={`Show slide ${i + 1}`}
+                      aria-selected={pressSlide === i}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${pressSlide === i ? 'w-6 bg-[#C9A15A]' : 'w-2 bg-[#182334]/25'}`}
+                    />
+                  ))}
+                </div>
+                <button
+                  onClick={() => setPressSlide((v) => Math.min(pressSlides - 1, v + 1))}
+                  disabled={pressSlide === pressSlides - 1}
+                  className="px-4 py-2 rounded-md border border-[#182334]/20 text-xs font-semibold text-[#071B35] flex items-center space-x-1 disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#C9A15A] transition-colors cursor-pointer"
+                  aria-label="Next press clippings"
+                >
+                  <span>Next</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -687,9 +738,25 @@ export const CeoPage: React.FC<CeoPageProps> = ({
             <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A]">Dr. Aly's Perspectives</span>
             <h2 className="font-serif text-3xl sm:text-4xl font-normal">Ideas Worth Carrying Forward</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {CEO_QUOTE_IMAGES.map((src, i) => (
-              <img key={src} src={src} alt={`Dr. Aly El Dakroury quote ${i + 1}`} className="w-full h-auto rounded-md border border-white/10" loading="lazy" />
+              <article key={src} className="bg-white text-[#182334] rounded-xl overflow-hidden shadow-lg border border-white/10 flex flex-col">
+                <header className="flex items-center space-x-3 px-3 py-2.5">
+                  <img src={CEO_PROFILE_PHOTO} alt="" className="w-8 h-8 rounded-full object-cover object-top ring-2 ring-[#C9A15A]" />
+                  <div className="leading-tight">
+                    <p className="text-xs font-semibold text-[#071B35]">aly.dakroury</p>
+                    <p className="text-[10px] text-[#667085]">Dr. Aly El Dakroury</p>
+                  </div>
+                </header>
+                <img src={src} alt={`Dr. Aly El Dakroury quote ${i + 1}`} className="w-full aspect-square object-cover" loading="lazy" />
+                <footer className="flex items-center justify-between px-3 py-2.5 border-t border-[#182334]/10">
+                  <span className="text-[11px] text-[#667085]">Quote {i + 1} of {CEO_QUOTE_IMAGES.length}</span>
+                  <a href={CEO_SOCIALS[1].url} target="_blank" rel="noopener noreferrer" className="text-[#071B35] hover:text-[#C9A15A] flex items-center space-x-1 text-[11px] font-semibold">
+                    <Instagram className="w-3.5 h-3.5" />
+                    <span>View post</span>
+                  </a>
+                </footer>
+              </article>
             ))}
           </div>
           <div className="flex flex-wrap gap-4 pt-2 text-xs">
