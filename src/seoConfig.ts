@@ -78,7 +78,7 @@ export const PAGE_SEO: Record<string, PageSEO> = {
   contact: {
     path: '/contact',
     title: 'Contact Us | CTrustGlobal Canada (CTGS) - Global Directorate',
-    description: 'Connect with CTrustGlobal\'s executive directorate in Toronto, Canada and international offices in Dubai and global commercial centers.'
+    description: 'Connect with CTrustGlobal\'s executive directorate in Toronto, Canada, with partner offices in international commercial centers.'
   }
 };
 

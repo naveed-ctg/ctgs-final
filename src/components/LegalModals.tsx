@@ -52,7 +52,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               </p>
               <h4 className="text-sm font-normal text-[#182334] font-serif pt-2">3. Inquiries</h4>
               <p>
-                For privacy compliance inquiries, contact our legal directorate at <strong>info@ctgs.ca</strong> or <strong>info@ctrustglobal.com</strong>.
+                For privacy compliance inquiries, contact our legal directorate at <strong>info@ctgs.ca</strong> or <strong>info@ctgs.ca</strong>.
               </p>
             </>
           )}

@@ -288,26 +288,11 @@ export const Footer: React.FC<FooterProps> = ({
               Contact
             </h4>
             <div className="space-y-2 text-[11px] text-slate-400">
-              <div className="flex items-start space-x-2">
-                <MapPin className="w-3.5 h-3.5 text-[#C9A15A] shrink-0 mt-0.5" />
-                <span>{COMPANY_INFO.contacts.uae.city}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="w-3.5 h-3.5 text-[#C9A15A] shrink-0" />
-                <a href={`tel:${COMPANY_INFO.contacts.uae.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[#C9A15A] transition-colors">
-                  {COMPANY_INFO.contacts.uae.phone}
-                </a>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="w-3.5 h-3.5 text-[#C9A15A] shrink-0" />
-                <a href={`mailto:${COMPANY_INFO.contacts.uae.email}`} className="hover:text-[#C9A15A] transition-colors">
-                  {COMPANY_INFO.contacts.uae.email}
-                </a>
-              </div>
               <div className="pt-2 border-t border-[#182334] text-[10px] text-slate-400">
-                <p className="text-white font-medium">Canada Corporate:</p>
+                <p className="text-white font-medium">Canada Corporate Office:</p>
                 <p>{COMPANY_INFO.contacts.canada.address}</p>
                 <p>{COMPANY_INFO.contacts.canada.phone}</p>
+                <p>{COMPANY_INFO.contacts.canada.email}</p>
               </div>
             </div>
           </div>

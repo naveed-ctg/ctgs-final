@@ -47,7 +47,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               Start A Conversation.
             </h1>
             <p className="font-serif text-xl sm:text-2xl text-[#C9A15A] font-light">
-              Executive offices in Dubai, UAE and Toronto / North York, Canada.
+              Executive office in Toronto / North York, Canada.
             </p>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pt-2 font-light">
               Whether you are planning to enter a new market, structure an investment, explore sovereign mobility, or develop an international partnership, our advisory directorate is at your service.
@@ -75,36 +75,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <p className="text-xs text-[#667085] mt-1 leading-relaxed">
                   Direct points of contact for confidential inquiries, investor delegations, and institutional partnerships.
                 </p>
-              </div>
-
-              {/* Dubai Office Card */}
-              <div className="p-6 bg-[#F7F5EF] rounded-[8px] border border-[#182334]/10 space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif text-lg font-bold text-[#071B35]">
-                    Middle East Regional Headquarters
-                  </h3>
-                  <span className="px-2 py-0.5 rounded-[4px] bg-[#071B35] text-white text-[10px] font-medium">
-                    UAE
-                  </span>
-                </div>
-                <div className="space-y-2 text-xs text-[#667085]">
-                  <p className="flex items-center space-x-2">
-                    <MapPin className="w-4 h-4 text-[#C9A15A] shrink-0" />
-                    <span>{COMPANY_INFO.contacts.uae.city}</span>
-                  </p>
-                  <p className="flex items-center space-x-2">
-                    <Phone className="w-4 h-4 text-[#C9A15A] shrink-0" />
-                    <a href={`tel:${COMPANY_INFO.contacts.uae.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[#C9A15A]">
-                      {COMPANY_INFO.contacts.uae.phone}
-                    </a>
-                  </p>
-                  <p className="flex items-center space-x-2">
-                    <Mail className="w-4 h-4 text-[#C9A15A] shrink-0" />
-                    <a href={`mailto:${COMPANY_INFO.contacts.uae.email}`} className="hover:text-[#C9A15A]">
-                      {COMPANY_INFO.contacts.uae.email}
-                    </a>
-                  </p>
-                </div>
               </div>
 
               {/* Canada Office Card */}

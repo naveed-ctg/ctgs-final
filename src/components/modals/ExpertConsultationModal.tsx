@@ -168,7 +168,7 @@ export const ExpertConsultationModal: React.FC<ExpertConsultationModalProps> = (
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+971 50 000 0000"
+                      placeholder="+1 000 000 0000"
                       className="w-full px-3 py-2 bg-[#F7F5EF] border border-[#182334]/15 rounded-[4px] text-xs text-[#182334] focus:outline-none focus:border-[#C9A15A]"
                     />
                   </div>
@@ -209,29 +209,6 @@ export const ExpertConsultationModal: React.FC<ExpertConsultationModalProps> = (
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#071B35]">
                     Direct Executive Channels
                   </h4>
-
-                  {/* Dubai Office */}
-                  <div className="space-y-1 text-xs">
-                    <span className="font-serif font-bold text-[#071B35] block">
-                      Middle East Advisory (Dubai)
-                    </span>
-                    <p className="flex items-center space-x-2 text-slate-600 text-[11px]">
-                      <MapPin className="w-3.5 h-3.5 text-[#C9A15A] shrink-0" />
-                      <span>{COMPANY_INFO.contacts.uae.city}</span>
-                    </p>
-                    <p className="flex items-center space-x-2 text-slate-600 text-[11px]">
-                      <Phone className="w-3.5 h-3.5 text-[#C9A15A] shrink-0" />
-                      <a href={`tel:${COMPANY_INFO.contacts.uae.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-[#C9A15A]">
-                        {COMPANY_INFO.contacts.uae.phone}
-                      </a>
-                    </p>
-                    <p className="flex items-center space-x-2 text-slate-600 text-[11px]">
-                      <Mail className="w-3.5 h-3.5 text-[#C9A15A] shrink-0" />
-                      <a href={`mailto:${COMPANY_INFO.contacts.uae.email}`} className="hover:text-[#C9A15A]">
-                        {COMPANY_INFO.contacts.uae.email}
-                      </a>
-                    </p>
-                  </div>
 
                   {/* Canada Office */}
                   <div className="space-y-1 text-xs pt-3 border-t border-[#182334]/10">

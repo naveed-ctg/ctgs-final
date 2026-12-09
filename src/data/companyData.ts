@@ -41,11 +41,6 @@ export const COMPANY_INFO = {
     ]
   },
   contacts: {
-    uae: {
-      city: 'Dubai, UAE',
-      phone: '+971 4 570 3900',
-      email: 'info@ctrustglobal.com'
-    },
     canada: {
       address: '17-750 Oakdale Road, North York, ON M3N 2Z4, Canada',
       phone: '+1 (437) 374-5477',

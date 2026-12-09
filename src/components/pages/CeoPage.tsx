@@ -16,9 +16,16 @@ import {
   Calendar,
   Share2,
   Mic,
-  Briefcase
+  Briefcase,
+  Newspaper,
+  Play,
+  Users
 } from 'lucide-react';
 import { COMPANY_INFO, CEO_BOOKS } from '../../data/companyData';
+import {
+  CEO_PROFILE_PHOTO, CEO_EXPERIENCE, CEO_MILESTONES, CEO_FEATURED_IN,
+  CEO_PRESS_CLIPPINGS, CEO_VIDEO, CEO_ENGAGEMENTS, CEO_QUOTE_IMAGES, CEO_MEMBERSHIPS, CEO_SOCIALS,
+} from '../../data/ceoProfile';
 import { PageId, BookItem } from '../../types';
 
 interface CeoPageProps {
@@ -157,7 +164,7 @@ export const CeoPage: React.FC<CeoPageProps> = ({
                 {/* Official Executive Portrait */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#071B35]">
                   <img 
-                    src="/assets/dr-aly-portrait.jpg" 
+                    src={CEO_PROFILE_PHOTO} 
                     alt="Dr. Aly El Dakroury - Founder & CEO CTrustGlobal" 
                     className="w-full h-full object-cover object-top filter contrast-[1.04] brightness-[1.02] transition-transform duration-700 group-hover:scale-103"
                     referrerPolicy="no-referrer"
@@ -186,7 +193,7 @@ export const CeoPage: React.FC<CeoPageProps> = ({
                   </div>
 
                   <p className="text-[11px] text-slate-300 leading-relaxed font-light border-t border-white/10 pt-2">
-                    Leading a multidisciplinary team of 160+ professionals across Toronto, Dubai, and international centers.
+                    Leading a multidisciplinary international team of 160+ professionals across 15 countries.
                   </p>
                 </div>
 
@@ -354,14 +361,20 @@ export const CeoPage: React.FC<CeoPageProps> = ({
                     <span>17-750 Oakdale Road, North York, ON M3N 2Z4</span>
                   </div>
                   <div>
-                    <span className="font-bold text-[#071B35] block">Middle East Directorate:</span>
-                    <span>Dubai, United Arab Emirates</span>
-                  </div>
-                  <div>
                     <span className="font-bold text-[#071B35] block">Secure Executive Inquiries:</span>
                     <a href="mailto:info@ctgs.ca" className="text-[#071B35] hover:text-[#C9A15A] font-semibold underline">
                       info@ctgs.ca
                     </a>
+                  </div>
+                  <div>
+                    <span className="font-bold text-[#071B35] block">Follow Dr. Aly:</span>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1">
+                      {CEO_SOCIALS.map((link) => (
+                        <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer" className="text-[#071B35] hover:text-[#C9A15A] underline">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -378,6 +391,43 @@ export const CeoPage: React.FC<CeoPageProps> = ({
 
           </div>
 
+        </div>
+      </section>
+
+      {/* 2b. EXPERIENCE & MILESTONES */}
+      <section className="py-16 lg:py-24 bg-[#F7F5EF] border-b border-[#182334]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A]">Career Across Sectors and Borders</span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#071B35] font-normal leading-snug">Where Strategy Meets Execution</h2>
+            <p className="text-sm text-[#475467] leading-relaxed">
+              From engineering and construction to international advisory, Dr. Aly has built practical experience in every stage of a cross-border venture.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {CEO_EXPERIENCE.map((item) => (
+              <div key={item.title} className="p-5 bg-white rounded-lg border border-[#182334]/10 space-y-2">
+                <div className="flex items-center space-x-2">
+                  <Briefcase className="w-4 h-4 text-[#C9A15A] shrink-0" />
+                  <h3 className="font-serif font-bold text-sm text-[#071B35]">{item.title}</h3>
+                </div>
+                <p className="text-xs text-[#667085] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="font-serif text-2xl text-[#071B35]">Three Decades, Measured in Milestones</h3>
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {CEO_MILESTONES.map((m, i) => (
+                <li key={i} className="flex items-start space-x-4 p-4 bg-white rounded-lg border border-[#182334]/10">
+                  <span className="font-mono text-lg font-bold text-[#C9A15A] shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-sm text-[#182334] leading-relaxed">{m.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -542,78 +592,130 @@ export const CeoPage: React.FC<CeoPageProps> = ({
         </div>
       </section>
 
-      {/* 4. MEDIA & PODCAST RETROSPECTIVE */}
-      <section className="py-16 lg:py-20 bg-white border-b border-[#182334]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div className="lg:col-span-6 space-y-4 text-left">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A]">
-                Thought Leadership & Broadcasting
-              </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#071B35] font-normal leading-snug">
-                Executive Perspectives: Global Transformations & Sovereign Mobility
-              </h2>
-              <p className="text-xs sm:text-sm text-[#475467] leading-relaxed">
-                Through featured podcasts, international keynote addresses, and high-level panel discussions, Dr. Aly El Dakroury examines the shifting dynamics of global economics, the strategic necessity of dual citizenship, and the future of cross-border enterprise.
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <div className="p-4 bg-[#F7F5EF] rounded-lg border border-[#182334]/10 flex items-start space-x-3">
-                  <div className="w-8 h-8 rounded-full bg-[#071B35] text-[#C9A15A] flex items-center justify-center shrink-0 mt-0.5">
-                    <Mic className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#071B35]">
-                      The Sovereign Horizon Podcast Series
-                    </h4>
-                    <p className="text-xs text-[#667085] leading-relaxed">
-                      Deep-dive dialogues with sovereign delegates, international tax jurists, and venture leaders on navigating macro instability.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-[#F7F5EF] rounded-lg border border-[#182334]/10 flex items-start space-x-3">
-                  <div className="w-8 h-8 rounded-full bg-[#071B35] text-[#C9A15A] flex items-center justify-center shrink-0 mt-0.5">
-                    <Globe2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#071B35]">
-                      Bilateral Economic Delegations
-                    </h4>
-                    <p className="text-xs text-[#667085] leading-relaxed">
-                      Leading trade and investment missions connecting North American capital with high-growth Middle Eastern and Caribbean markets.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-xl overflow-hidden shadow-xl border border-[#182334]/10 relative group">
-                <img 
-                  src="/assets/dr-aly-banner.jpg" 
-                  alt="Dr. Aly El Dakroury Podcast & Keynote" 
-                  className="w-full h-80 object-cover object-center filter contrast-105"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071B35]/90 via-[#071B35]/30 to-transparent flex flex-col justify-end p-6 text-white text-left">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#C9A15A]">
-                    Featured Media
-                  </span>
-                  <h3 className="font-serif text-xl font-normal text-white mt-1">
-                    "Freedom is not a dream. Freedom is a plan."
-                  </h3>
-                  <p className="text-xs text-slate-200 mt-1">
-                    Dr. Aly El Dakroury on International Strategy & Sovereign Wealth Hedging.
-                  </p>
-                </div>
-              </div>
-            </div>
-
+      {/* 4. FEATURED MEDIA */}
+      <section className="py-16 lg:py-24 bg-white border-b border-[#182334]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A]">Media & Thought Leadership</span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#071B35] font-normal leading-snug">Ideas and Experience Shared with a Global Audience</h2>
+            <p className="text-sm text-[#475467] leading-relaxed">
+              Dr. Aly has been featured in regional and international media for his perspectives on investment, entrepreneurship, global mobility, leadership, and economic development.
+            </p>
           </div>
 
+          <div className="space-y-4">
+            <h3 className="font-serif text-xl text-[#071B35] flex items-center space-x-2"><Newspaper className="w-5 h-5 text-[#C9A15A]" /><span>Featured In</span></h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {CEO_FEATURED_IN.map((f) => (
+                <a key={f.outlet} href={f.url} target="_blank" rel="noopener noreferrer" className="p-5 bg-[#F7F5EF] rounded-lg border border-[#182334]/10 hover:border-[#C9A15A]/60 flex flex-col items-center justify-center space-y-3 min-h-[9rem] transition-colors">
+                  <img src={f.logo} alt={f.outlet} className="max-h-12 w-auto object-contain" loading="lazy" />
+                  <span className="text-xs font-semibold text-[#071B35] flex items-center space-x-1">
+                    <span>Read article</span><ExternalLink className="w-3 h-3" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="font-serif text-xl text-[#071B35]">Press Clippings</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              {CEO_PRESS_CLIPPINGS.map((c, i) => (
+                <a key={i} href={c.url} target="_blank" rel="noopener noreferrer" className="group block rounded-md overflow-hidden border border-[#182334]/10 bg-[#F7F5EF] hover:shadow-lg transition-shadow">
+                  <img src={c.image} alt={`Press feature ${i + 1}`} className="w-full h-48 object-cover object-top group-hover:scale-[1.02] transition-transform duration-300" loading="lazy" />
+                  <span className="block px-3 py-2 text-[11px] font-semibold text-[#071B35]">Open article</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. VIDEO: PRIME MINISTER OF DOMINICA */}
+      <section className="py-16 lg:py-24 bg-[#FBF9F5] border-b border-[#182334]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center text-left">
+          <div className="lg:col-span-5 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A] flex items-center space-x-2"><Play className="w-4 h-4" /><span>In Their Words</span></span>
+            <h2 className="font-serif text-3xl text-[#071B35] font-normal leading-snug">Prime Minister of Dominica: Words of Appreciation for Dr. Aly</h2>
+            <p className="text-sm text-[#475467] leading-relaxed">{CEO_VIDEO.caption}</p>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="relative aspect-video rounded-xl overflow-hidden shadow-xl border border-[#182334]/10 bg-black">
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src={`https://www.youtube-nocookie.com/embed/${CEO_VIDEO.youtubeId}`}
+                title={CEO_VIDEO.title}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SELECTED ENGAGEMENTS */}
+      <section className="py-16 lg:py-24 bg-white border-b border-[#182334]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A] flex items-center space-x-2"><Users className="w-4 h-4" /><span>Selected International Engagements</span></span>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#071B35] font-normal leading-snug">Building Relationships Across Markets and Institutions</h2>
+            <p className="text-sm text-[#475467] leading-relaxed">
+              Throughout his career, Dr. Aly has engaged with government representatives, institutional partners, legal professionals, investors, entrepreneurs, and business leaders across multiple jurisdictions.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {CEO_ENGAGEMENTS.map((e, i) => (
+              <figure key={i} className="rounded-lg overflow-hidden border border-[#182334]/10 bg-[#F7F5EF]">
+                <img src={e.image} alt={e.label || `Engagement ${i + 1}`} className="w-full h-56 object-cover object-top" loading="lazy" />
+                {e.label && (
+                  <figcaption className="p-3 text-xs text-[#182334]">
+                    <span className="font-semibold block">{e.label}</span>
+                    {e.role && <span className="text-[#C9A15A]">{e.role}</span>}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. IDEAS WORTH CARRYING FORWARD (QUOTES) */}
+      <section className="py-16 lg:py-24 bg-[#071B35] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-left">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A]">Dr. Aly's Perspectives</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal">Ideas Worth Carrying Forward</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {CEO_QUOTE_IMAGES.map((src, i) => (
+              <img key={src} src={src} alt={`Dr. Aly El Dakroury quote ${i + 1}`} className="w-full h-auto rounded-md border border-white/10" loading="lazy" />
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-4 pt-2 text-xs">
+            <a href={CEO_SOCIALS[1].url} target="_blank" rel="noopener noreferrer" className="px-4 py-2 border border-[#C9A15A] text-[#C9A15A] rounded-md hover:bg-[#C9A15A] hover:text-[#071B35] transition-colors">Follow on Instagram</a>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. PROFESSIONAL & COMMUNITY ENGAGEMENT */}
+      <section className="py-16 lg:py-20 bg-white border-b border-[#182334]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
+          <div className="space-y-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#C9A15A]">Professional & Community Engagement</span>
+            <h2 className="font-serif text-3xl text-[#071B35] font-normal">Beyond Business</h2>
+            <p className="text-sm text-[#475467] leading-relaxed max-w-3xl">
+              Dr. Aly maintains active relationships with professional, business, and community organizations that reflect his commitment to ethical leadership, continuing professional development, and social responsibility.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {CEO_MEMBERSHIPS.map((m) => (
+              <div key={m.name} className="p-5 bg-[#F7F5EF] rounded-lg border border-[#182334]/10 space-y-1">
+                <h3 className="font-serif font-bold text-sm text-[#071B35]">{m.name}</h3>
+                <p className="text-xs text-[#667085]">{m.role}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
